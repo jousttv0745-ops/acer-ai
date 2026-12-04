@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Marketing | PM User Manual</title>
+  <style>
+    :root {
+      --ink:#172233; --muted:#526278; --blue:#1764c4; --blue-dark:#164f97;
+      --blue-soft:#ebf4ff; --line:#dce5ef; --paper:#fff; --bg:#eef3f9;
+      --note:#f4f7fb; --amber:#fff5d9; --green:#eaf7ef; --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 "Microsoft JhengHei", Arial, sans-serif; }
+    a { color:var(--blue-dark); text-underline-offset:3px; }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+    h1,h2,h3,p,figure { margin:0; }
+    h1 { max-width:22em; font-size:clamp(34px,4vw,52px); line-height:1.18; letter-spacing:-.035em; }
+    h2 { font-size:clamp(22px,2.7vw,28px); line-height:1.3; }
+    h3 { font-size:17px; line-height:1.45; }
+    [id] { scroll-margin-top:88px; }
+    .topbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:16px; padding:10px max(24px,calc((100% - 1220px)/2)); background:var(--paper); border-bottom:1px solid var(--line); }
+    .brand { margin-right:auto; color:var(--blue-dark); font-weight:700; text-decoration:none; white-space:nowrap; }
+    .nav { display:flex; flex-wrap:wrap; gap:2px 4px; }
+    .nav a { display:inline-flex; align-items:center; min-height:40px; padding:0 10px; border-radius:8px; color:var(--ink); font-size:14px; text-decoration:none; }
+    .nav a:hover,.nav a:focus-visible { background:var(--blue-soft); }
+    button { font:inherit; cursor:pointer; }
+    .print { border:1px solid var(--line); border-radius:8px; padding:7px 11px; background:var(--paper); color:var(--blue-dark); font-size:13px; white-space:nowrap; }
+    main { max-width:1268px; margin:26px auto 52px; padding:0 24px; }
+    .panel { margin:0 0 20px; padding:clamp(20px,3.2vw,36px); border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); }
+    .main-step { border-inline-start:4px solid var(--blue); }
+    .step-label { display:block; margin-bottom:6px; color:var(--blue-dark); font-size:14px; letter-spacing:.04em; }
+    .supporting-title { display:flex; align-items:center; gap:14px; margin:34px 0 14px; color:var(--muted); font-weight:700; break-after:avoid; }
+    .supporting-title::after { content:""; flex:1; border-top:1px solid var(--line); }
+    .heading { margin-bottom:20px; }
+    .heading p { margin-top:7px; color:var(--muted); }
+    .cover { display:grid; align-content:center; justify-items:start; min-height:400px; padding:clamp(30px,6vw,76px); background:linear-gradient(110deg,var(--paper) 30%,var(--blue-soft)); }
+    .cover .scope { margin-bottom:14px; color:var(--blue-dark); font-size:14px; font-weight:700; }
+    .cover .summary { margin:14px 0 8px; color:var(--muted); }
+    .cover-link { display:inline-flex; align-items:center; min-height:44px; margin-top:22px; padding:7px 15px; border:1px solid var(--blue); border-radius:8px; font-weight:700; text-decoration:none; }
+    .cover-link:hover { background:var(--blue-soft); }
+    .start { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(24px,4vw,48px); align-items:start; }
+    .inputs { margin:8px 0 6px; padding:0; list-style:none; }
+    .inputs li { padding:9px 0; border-bottom:1px solid var(--line); }
+    .inputs li strong { display:block; }
+    .inputs span,.caption,.fine { color:var(--muted); font-size:14px; }
+    .start .caption { margin-top:10px; }
+    .mail-template { padding:clamp(16px,2.6vw,26px); border:1px solid var(--line); border-radius:14px; background:var(--note); }
+    .template-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .copy-btn { min-height:44px; border:0; border-radius:8px; padding:8px 14px; background:var(--blue); color:#fff; font-size:15px; font-weight:700; }
+    .copy-btn:hover { background:var(--blue-dark); }
+    .fields { margin:12px 0; }
+    .fields div { display:grid; grid-template-columns:65px minmax(0,1fr); gap:8px; padding:7px 0; border-bottom:1px solid var(--line); }
+    .fields dt { color:var(--muted); font-size:14px; }
+    .fields dd { margin:0; overflow-wrap:anywhere; font-size:15px; }
+    .fields code,.outlook code { font:inherit; font-family:Consolas,"Microsoft JhengHei",monospace; }
+    .template-foot { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; }
+    .copy-status { color:var(--blue-dark); font-size:14px; }
+    .split { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(18px,3vw,34px); align-items:start; }
+    .steps { display:grid; gap:12px; margin:0; padding:0; list-style:none; }
+    .steps li { display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start; }
+    .steps p { margin-top:2px; color:var(--muted); font-size:15px; }
+    .num,.pin { display:grid; place-items:center; width:28px; aspect-ratio:1; border-radius:50%; background:var(--blue); color:#fff; font-size:13px; font-weight:700; }
+    .note { margin-top:14px; padding:11px 14px; border-radius:9px; background:var(--note); color:var(--muted); font-size:14px; }
+    .note.warning { background:var(--amber); color:#634612; }
+    .note.success { background:var(--green); color:#235440; }
+    .substep { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .outlook { overflow:hidden; border:1px solid var(--line); border-radius:12px; font-size:15px; }
+    .outlook-head,.outlook-foot { padding:10px 15px; background:var(--note); }
+    .outlook .fields { margin:0; padding:0 15px; }
+    .mail-body { padding:12px 15px; }
+    .outlook-foot { display:flex; flex-wrap:wrap; gap:8px; }
+    .file-chip { padding:3px 9px; border:1px solid var(--line); border-radius:6px; background:var(--paper); font-size:13px; }
+    .journey { --journey-gap:16px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--journey-gap); }
+    .journey-main { display:grid; grid-column:1/-1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:inherit; margin:0; padding:0; list-style:none; }
+    .route-step { position:relative; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--blue-soft); }
+    .route-step + .route-step::before { content:"→"; position:absolute; right:100%; top:50%; width:17px; color:var(--blue-dark); text-align:center; transform:translateY(-50%); }
+    .route-step p { margin-top:4px; color:var(--muted); font-size:15px; }
+    .route-option { grid-column:1 / 3; position:relative; padding:11px 15px; border:1px dashed #8faed3; border-radius:10px; background:var(--note); font-size:14px; }
+    .route-option::before { content:""; position:absolute; bottom:100%; inset-inline:calc(25% - var(--journey-gap) / 4); height:var(--journey-gap); border:1px dashed #8faed3; border-top:0; border-radius:0 0 8px 8px; }
+    .route-option p { margin-top:3px; color:var(--muted); }
+    .route-notes { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; }
+    .shot { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:10px; }
+    .shot img { display:block; width:100%; height:auto; }
+    .pin { position:absolute; width:24px; border:2px solid var(--paper); transform:translate(-50%,-50%); }
+    .list .p1 { left:3%; top:27.5%; }
+    .list .p2 { left:10%; top:27%; }
+    .list .p3 { left:13%; top:37.5%; }
+    .report .p1 { left:89%; top:13.5%; }
+    .report .p2 { left:24%; top:20%; }
+    .report .p3 { left:34.5%; top:41%; }
+    .report .p4 { left:41%; top:49%; }
+    .report .p5 { left:33%; top:87%; }
+    figcaption { margin-top:7px; }
+    .external { display:inline-block; margin:0 0 15px; font-weight:700; }
+    .kicker { margin-bottom:5px; color:var(--blue-dark); font-size:13px; font-weight:700; }
+    .checks { display:grid; grid-template-columns:1fr 1fr; gap:9px 20px; margin:0; padding-left:21px; }
+    .checks li::marker { color:var(--blue); }
+    .checks li { padding-left:3px; }
+    .reference { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .reference ol { margin:6px 0 0; padding-left:22px; }
+    .faq { border-top:1px solid var(--line); }
+    .faq:last-child { border-bottom:1px solid var(--line); }
+    .faq summary { padding:10px 4px; cursor:pointer; font-weight:700; }
+    .faq p { padding:0 20px 12px; color:var(--muted); font-size:15px; }
+    @media (max-width:900px) {
+      .topbar { position:static; flex-wrap:wrap; gap:4px 12px; }
+      .nav { order:3; flex-basis:100%; }
+      [id] { scroll-margin-top:12px; }
+      .start { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:18px; }
+    }
+    @media (max-width:650px) {
+      main { padding:0 12px; margin-top:12px; }
+      .topbar { padding-inline:12px; }
+      .cover { min-height:330px; }
+      .start,.split,.reference,.checks { grid-template-columns:1fr; }
+      .journey,.journey-main { grid-template-columns:1fr; gap:8px; }
+      .route-option { grid-column:1; }
+      .route-option::before,.route-step + .route-step::before { display:none; }
+    }
+    @media print {
+      body { background:#fff; color:#111; font-size:11pt; }
+      .topbar,.cover-link,.copy-btn,.copy-status { display:none; }
+      main { max-width:none; margin:0; padding:0; }
+      .panel { padding:16px; background:#fff; }
+      .cover { min-height:0; padding:25mm 16px; break-after:page; }
+      .start,.split,.reference,.checks { grid-template-columns:1fr 1fr; }
+      .journey { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .journey-main { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .route-option { grid-column:1 / 3; }
+      .panel,.faq,figure { break-inside:avoid; }
+      .faq:not([open]) p { display:block; }
+      .faq::details-content { content-visibility:visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#start">AI Marketing | PM User Manual</a>
+    <nav class="nav" aria-label="Manual sections">
+      <a href="#email">Email</a>
+      <a href="#files">Download</a>
+      <a href="#review">Review</a>
+      <a href="#track">Progress</a>
+      <a href="#quick">Quick guide</a>
+    </nav>
+    <button class="print" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </header>
+
+  <main>
+    <section id="start" class="panel cover" aria-labelledby="title">
+      <p class="scope">AI Marketing | PM User Manual</p>
+      <h1 id="title">Create all your marketing materials<br>from a product spec</h1>
+      <p class="summary">Start production by email and download your materials from the completion reply.</p>
+      <p class="caption">This workflow applies to Monitor, Projector, CTE NB, DT, and Tablet.</p>
+      <p class="caption">Before you begin, contact PM Paula (<a href="mailto:Weihua.Tu@acer.com">Weihua.Tu@acer.com</a>) to confirm full support for your product.</p>
+      <a class="cover-link" href="#email">Get started →</a>
+    </section>
+
+    <section id="email" class="panel main-step" aria-labelledby="email-title">
+      <div class="heading">
+        <h2 id="email-title"><span class="step-label">Step 1</span> All you need to do is send one email</h2>
+        <p>Create a new message in Outlook, paste the template into the corresponding fields, attach your files, and send.</p>
+      </div>
+      <div class="start">
+        <div>
+          <h3 class="substep"><span class="num">1</span> Prepare two attachments</h3>
+          <ul class="inputs">
+            <li><strong>Product Spec</strong><span>The latest approved product specifications</span></li>
+            <li><strong>Rendering</strong><span>Product renderings with the correct appearance and colors</span></li>
+          </ul>
+          <p class="caption">Both attachments must match the same model and version.</p>
+        </div>
+        <div>
+          <h3 class="substep"><span class="num">2</span> Email template</h3>
+          <div class="outlook">
+            <div class="outlook-head template-head">
+              <strong>Outlook — New message</strong>
+              <button id="copy-email" class="copy-btn" type="button">Copy email template</button>
+            </div>
+            <dl class="fields">
+              <div><dt>To</dt><dd id="mail-to"><code>Marketing.AI@acer.com</code></dd></div>
+              <div><dt>Subject</dt><dd id="mail-subject"><code>Project-[Model]</code></dd></div>
+            </dl>
+            <p class="mail-body" id="mail-text"><code>Create [Product line] [Model] product document</code></p>
+            <div class="outlook-foot" id="mail-attachments"><span class="file-chip">Product Spec</span>, <span class="file-chip">Renderings</span></div>
+          </div>
+          <p class="caption">Replace [Model] in the subject and body with your model number. For [Product line], use the name confirmed by Paula. The workflow covers Monitor, Projector, CTE NB, DT, and Tablet. We recommend one model per email.</p>
+          <div class="template-foot">
+            <span id="copy-status" class="copy-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="files" class="panel main-step">
+      <div class="heading">
+        <h2><span class="step-label">Step 2</span> Download your files from the completion reply</h2>
+      </div>
+      <div class="journey">
+        <ol class="journey-main" aria-label="Email and download workflow">
+          <li class="route-step"><h3>Send your request</h3><p>Attach the Product Spec and Renderings.</p></li>
+          <li class="route-step"><h3>Receive the completion email</h3><p>AI creates the materials and replies with a link to your model's Output folder.</p></li>
+          <li class="route-step"><h3>Download and review</h3><p>Open the Output link to download the files, then complete the <a href="#review">pre-release review</a>.</p></li>
+        </ol>
+        <aside class="route-option">
+          <strong>Optional · After sending your request and before receiving the completion email, you can <a href="#track">check progress on the Dashboard</a></strong>
+          <p>Check whether the task has been created, is queued, or is in progress.</p>
+        </aside>
+      </div>
+      <div class="route-notes fine">
+        <p>Estimated production time: within about 30 minutes with a reference model, or about one hour without one.</p>
+        <p>No reply yet? <a href="#help">See troubleshooting</a>.</p>
+      </div>
+    </section>
+
+    <section id="review" class="panel main-step">
+      <div class="heading"><h2><span class="step-label">Step 3</span> Check these 6 items before using the files externally</h2><p>After downloading, check that the AI-generated content matches approved source material.</p></div>
+      <ul class="checks">
+        <li><strong>Model and version</strong> · Model number, size, region, and configuration</li>
+        <li><strong>Specification values</strong> · Values, units, interfaces, and certifications</li>
+        <li><strong>Feature claims</strong> · Selling points are supported by the spec or approved sources</li>
+        <li><strong>Translation and terminology</strong> · Product names, Traditional Chinese terminology, and regional usage</li>
+        <li><strong>Product appearance</strong> · Logo, ports, buttons, proportions, and colors</li>
+        <li><strong>Completeness</strong> · File types and counts match expectations</li>
+      </ul>
+      <p class="note success">Share the materials externally after completing your review. If rework is needed, record the error location and correct source for follow-up.</p>
+    </section>
+
+    <div role="region" aria-labelledby="supporting-title">
+    <p id="supporting-title" class="supporting-title">Additional guidance</p>
+    <section id="track" class="panel">
+      <div class="heading">
+        <p class="kicker">Optional</p>
+        <h2>Track progress on the Dashboard</h2>
+        <p>While waiting for the reply, check whether your task has been created, queued, or completed.</p>
+      </div>
+      <div class="split">
+        <div>
+          <a class="external" href="http://mkt-agent-dashboard.intra.acer.com/#/runs" target="_blank" rel="noopener">Open AI Marketing Dashboard (new tab)</a>
+          <ol class="steps">
+            <li><span class="num" aria-hidden="true">1</span><div><h3>Select Production in the left sidebar</h3><p>View tasks triggered by email here.</p></div></li>
+            <li><span class="num" aria-hidden="true">2</span><div><h3>Find your model under All production</h3><p>Enter the model or run ID in the search bar at the top.</p></div></li>
+            <li><span class="num" aria-hidden="true">3</span><div><h3>Filter tasks by status</h3><p>Filter by In progress, Queued, Completed, or Failed, then check the current step and result.</p></div></li>
+          </ol>
+          <p class="note">If the Dashboard shows Completed but you have not received a reply, look for the output in the task record or Documents page.</p>
+        </div>
+        <figure>
+          <div class="shot list">
+            <img src="../assets/ui_production_list.png" alt="All production screen, with the Production entry, All production, and status filters on the left.">
+            <span class="pin p1" aria-hidden="true">1</span><span class="pin p2" aria-hidden="true">2</span><span class="pin p3" aria-hidden="true">3</span>
+          </div>
+          <figcaption class="caption">All production screen (original Chinese interface). Search by model or run ID at the top.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="report" class="panel">
+      <div class="heading">
+        <p class="kicker">Optional</p>
+        <h2>Check output in Reports</h2>
+      </div>
+      <div class="split">
+        <div>
+          <ol class="steps">
+            <li><span class="num" aria-hidden="true">1</span><div><h3>Select a date range</h3><p>Confirm the reporting period first.</p></div></li>
+            <li><span class="num" aria-hidden="true">2</span><div><h3>View today's output</h3><p>Check completed models, file counts, and execution time.</p></div></li>
+            <li><span class="num" aria-hidden="true">3</span><div><h3>Filter or download the report</h3><p>Filter by the person who triggered the task. The download format is pending verification.</p></div></li>
+            <li><span class="num" aria-hidden="true">4</span><div><h3>View overall statistics</h3><p>Includes task count, success rate, file count, and median time per model.</p></div></li>
+            <li><span class="num" aria-hidden="true">5</span><div><h3>Review individual records</h3><p>Check the model, completion time, duration, and number of files by type.</p></div></li>
+          </ol>
+          <p class="note warning">If a task is marked Completed but has zero output files, check the reply link and Documents page. The success-rate calculation still requires RD confirmation.</p>
+        </div>
+        <figure>
+          <div class="shot report">
+            <img src="../assets/ui_production_report.png" alt="Production report showing the date range, today's output, filtering and download controls, overall statistics, and individual records.">
+            <span class="pin p1" aria-hidden="true">1</span><span class="pin p2" aria-hidden="true">2</span><span class="pin p3" aria-hidden="true">3</span><span class="pin p4" aria-hidden="true">4</span><span class="pin p5" aria-hidden="true">5</span>
+          </div>
+          <figcaption class="caption">Production report (original Chinese interface). Check file counts for Product Brief, Product Sheet, translations, and images.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="quick" class="panel">
+      <div class="heading"><h2>Quick reference</h2></div>
+      <div class="reference">
+        <div>
+          <h3>Send, receive, download</h3>
+          <ol>
+            <li>Use the <a href="#email">Email template</a>, attach the Product Spec and Renderings, and send.</li>
+            <li>Open the Output link in the digital employee's completion reply.</li>
+            <li>Download the materials and <a href="#review">review the content</a>.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Optional while you wait</h3>
+          <p>Visit the <a href="#track">Dashboard</a> to check your task and progress, or use <a href="#report">Reports</a> to check file counts.</p>
+          <p class="note">For problems, see <a href="#help">Frequently asked questions</a>. To report an issue, use the <a href="#issue-report">reporting checklist</a> to gather the details, email PM Paula, and copy RD Ivy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="help" class="panel">
+      <div class="heading"><h2>Frequently asked questions</h2><p>Expand the question that matches your situation.</p></div>
+      <details class="faq">
+        <summary>No reply, or the task is missing from the Dashboard</summary>
+        <p>Check the recipient, send time, subject, and attachments. Search for the task by model or run ID. The waiting threshold requires RD confirmation. Include the sender, time, subject, and attachment names when reporting.</p>
+      </details>
+      <details class="faq">
+        <summary>The task stays queued or in progress for a long time</summary>
+        <p>Record the model, run ID, status, and time spent in that state. Follow the waiting threshold defined by RD and avoid repeated submissions.</p>
+      </details>
+      <details class="faq">
+        <summary>The task is completed, but output is zero or files are missing</summary>
+        <p>Check the Output link in the reply, then review the product line, model, and file-type filters on the Documents page. Save the task ID, completion time, and screenshots.</p>
+      </details>
+      <details class="faq">
+        <summary>Specifications, copy, or images are incorrect</summary>
+        <p>Check the source spec and rendering versions. Record the output filename, error location, and correct source.</p>
+      </details>
+      <details class="faq">
+        <summary>Background monitoring shows an error in red</summary>
+        <p>Save screenshots, the error text, the time, and the task running at that moment so RD can assess the impact on production.</p>
+      </details>
+      <div id="issue-report" class="note">
+        <h3>Gather the full details before reporting an issue</h3>
+        <p>Email PM Paula (<a href="mailto:Weihua.Tu@acer.com">Weihua.Tu@acer.com</a>), and copy RD Ivy (<a href="mailto:Ivy.CJ.Lee@acer.com">Ivy.CJ.Lee@acer.com</a>).</p>
+        <ul>
+          <li><strong>Screenshots and error text</strong> — Include full screenshots and the exact error message.</li>
+          <li><strong>Time of occurrence</strong> — Include the date, time, time zone, and duration.</li>
+          <li><strong>Task details</strong> — Specify the requested materials, whether you used email or the Dashboard, and what you were doing when the issue occurred.</li>
+          <li><strong>Product information</strong> — Include the product line, full model number, and filenames and versions of the Spec and Renderings.</li>
+          <li><strong>Task record</strong> — Include the task/run ID, current status, original request subject and send time, and any completion reply or Output link.</li>
+          <li><strong>Issue description</strong> — Describe the expected and actual results and any troubleshooting already attempted. For content errors, identify the file, error location, and correct source.</li>
+        </ul>
+        <p>Suggested subject: AI Marketing Issue Report | Product line | Model | Issue summary.</p>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <script>
+    const copyButton = document.querySelector('#copy-email');
+    const copyStatus = document.querySelector('#copy-status');
+
+    function copyWithSelection(value) {
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        copyButton.focus();
+      }
+    }
+
+    copyButton.addEventListener('click', async () => {
+      copyStatus.textContent = '';
+      const value = [
+        'To: ' + document.querySelector('#mail-to').textContent,
+        'Subject: ' + document.querySelector('#mail-subject').textContent,
+        '',
+        document.querySelector('#mail-text').textContent,
+        '',
+        'Attachments: ' + document.querySelector('#mail-attachments').textContent
+      ].join('\n');
+      let copied = false;
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) copied = copyWithSelection(value);
+      copyStatus.textContent = copied ? 'Copied. Paste into the corresponding Outlook fields.' : 'Copy failed. Please select and copy the template manually.';
+    });
+
+    let closedDetails = [];
+    window.addEventListener('beforeprint', () => {
+      closedDetails = Array.from(document.querySelectorAll('main details:not([open])'));
+      closedDetails.forEach(item => { item.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      closedDetails.forEach(item => { item.open = false; });
+      closedDetails = [];
+    });
+  </script>
+</body>
+</html>
+
